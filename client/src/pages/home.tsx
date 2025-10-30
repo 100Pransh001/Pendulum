@@ -57,17 +57,27 @@ export default function Home() {
   };
 
   const resetSimulation = () => {
-    setCartPosition(0);
-    setPoleAngle(0.1);
-    setCartVelocity(0);
-    setPoleAngularVelocity(0);
-    setEpoch(0);
-    setCorrectionRound(1);
-    setIsBalanced(false);
-    manualForceRef.current = 0;
-    qAgentRef.current = new QLearningAgent();
-    prevStateRef.current = null;
-    lastActionRef.current = 0;
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+    }
+    
+    setIsRunning(false);
+    
+    setTimeout(() => {
+      setCartPosition(0);
+      setPoleAngle(0.1);
+      setCartVelocity(0);
+      setPoleAngularVelocity(0);
+      setEpoch(0);
+      setCorrectionRound(1);
+      setIsBalanced(false);
+      manualForceRef.current = 0;
+      qAgentRef.current = new QLearningAgent();
+      prevStateRef.current = null;
+      lastActionRef.current = 0;
+      
+      setIsRunning(true);
+    }, 50);
   };
 
   useEffect(() => {
